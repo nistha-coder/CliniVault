@@ -1,0 +1,18 @@
+# Never commit raw data, databases, per-row audit trails or secrets.
+data/*
+!data/.gitkeep
+*.csv
+*.zip
+*.sqlite
+*.building
+*.sqlite3
+*.db
+*.key
+.env
+.env.*
+outputs/
+artifacts/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/

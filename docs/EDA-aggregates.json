@@ -1,0 +1,366 @@
+{
+  "quality": {
+    "patients": {
+      "input_rows": 3539,
+      "accepted": 3539,
+      "rejected": 0,
+      "duplicates": 0,
+      "blank_fields": {
+        "DEATHDATE": 2000,
+        "SUFFIX": 3477,
+        "MAIDEN": 2424,
+        "ZIP": 1660,
+        "DRIVERS": 55,
+        "PASSPORT": 104,
+        "PREFIX": 60,
+        "MARITAL": 292
+      },
+      "rules": {
+        "patient_identifiers_tokenized": 3539,
+        "missing_death_retained": 2000
+      },
+      "date_formats": {
+        "date": 5078
+      }
+    },
+    "conditions": {
+      "input_rows": 35874,
+      "accepted": 35874,
+      "rejected": 0,
+      "duplicates": 0,
+      "blank_fields": {
+        "STOP": 22007
+      },
+      "rules": {
+        "missing_stop_retained": 22007,
+        "clinical_identifiers_tokenized": 35874
+      },
+      "date_formats": {
+        "date": 49741
+      }
+    },
+    "medications": {
+      "input_rows": 371210,
+      "accepted": 371074,
+      "rejected": 70,
+      "duplicates": 66,
+      "blank_fields": {
+        "STOP": 11819,
+        "REASONCODE": 83270,
+        "REASONDESCRIPTION": 83270
+      },
+      "rules": {
+        "timestamp_to_calendar_day": 371074,
+        "missing_stop_retained": 11819,
+        "drug_ingredients_normalized": 371074,
+        "clinical_identifiers_tokenized": 371074,
+        "stop_timestamp_to_calendar_day": 359255,
+        "duplicate_normalized_record": 66,
+        "stop_before_start": 70
+      },
+      "date_formats": {
+        "timestamp": 730601
+      }
+    },
+    "observations": {
+      "input_rows": 1480409,
+      "accepted": 1464480,
+      "rejected": 14640,
+      "duplicates": 1289,
+      "blank_fields": {
+        "UNITS": 51831,
+        "ENCOUNTER": 69531
+      },
+      "rules": {
+        "timestamp_to_calendar_day": 1464480,
+        "clinical_identifiers_tokenized": 1464480,
+        "text_value_tokenized": 108308,
+        "wrong_lab_unit": 14640,
+        "duplicate_normalized_record": 1289,
+        "lab_unit_converted": 40,
+        "missing_encounter_retained": 69531
+      },
+      "date_formats": {
+        "timestamp": 1480409
+      }
+    }
+  },
+  "audit": [
+    {
+      "source": "medications",
+      "action": "duplicate",
+      "reason": "duplicate_normalized_record",
+      "rows": 66
+    },
+    {
+      "source": "medications",
+      "action": "rejected",
+      "reason": "stop_before_start",
+      "rows": 70
+    },
+    {
+      "source": "observations",
+      "action": "duplicate",
+      "reason": "duplicate_normalized_record",
+      "rows": 1289
+    },
+    {
+      "source": "observations",
+      "action": "rejected",
+      "reason": "wrong_lab_unit",
+      "rows": 14640
+    }
+  ],
+  "coverage": [
+    {
+      "label": "patients",
+      "patients": 3539
+    },
+    {
+      "label": "conditions",
+      "patients": 3535
+    },
+    {
+      "label": "medications",
+      "patients": 3447
+    },
+    {
+      "label": "observations",
+      "patients": 3539
+    }
+  ],
+  "top_diagnosis_codes": [
+    {
+      "label": "444814009",
+      "patients": 2361
+    },
+    {
+      "label": "162864005",
+      "patients": 1863
+    },
+    {
+      "label": "195662009",
+      "patients": 1645
+    },
+    {
+      "label": "15777000",
+      "patients": 1516
+    },
+    {
+      "label": "271737000",
+      "patients": 1493
+    },
+    {
+      "label": "10509002",
+      "patients": 1394
+    },
+    {
+      "label": "59621000",
+      "patients": 1126
+    },
+    {
+      "label": "40055000",
+      "patients": 1077
+    },
+    {
+      "label": "19169002",
+      "patients": 857
+    },
+    {
+      "label": "55822004",
+      "patients": 831
+    }
+  ],
+  "top_drugs": [
+    {
+      "label": "acetaminophen",
+      "patients": 2133
+    },
+    {
+      "label": "simvastatin",
+      "patients": 1123
+    },
+    {
+      "label": "naproxen",
+      "patients": 1106
+    },
+    {
+      "label": "amlodipine",
+      "patients": 925
+    },
+    {
+      "label": "lisinopril",
+      "patients": 830
+    },
+    {
+      "label": "amoxicillin",
+      "patients": 826
+    },
+    {
+      "label": "clavulanate",
+      "patients": 751
+    },
+    {
+      "label": "clopidogrel",
+      "patients": 714
+    },
+    {
+      "label": "ibuprofen",
+      "patients": 708
+    },
+    {
+      "label": "nitroglycerin",
+      "patients": 585
+    }
+  ],
+  "top_lab_codes": [
+    {
+      "label": "72514-3",
+      "patients": 3439
+    },
+    {
+      "label": "21000-5",
+      "patients": 3420
+    },
+    {
+      "label": "29463-7",
+      "patients": 3420
+    },
+    {
+      "label": "32207-3",
+      "patients": 3420
+    },
+    {
+      "label": "32623-1",
+      "patients": 3420
+    },
+    {
+      "label": "6690-2",
+      "patients": 3420
+    },
+    {
+      "label": "718-7",
+      "patients": 3420
+    },
+    {
+      "label": "72166-2",
+      "patients": 3420
+    },
+    {
+      "label": "777-3",
+      "patients": 3420
+    },
+    {
+      "label": "785-6",
+      "patients": 3420
+    }
+  ],
+  "hba1c_max_distribution": [
+    {
+      "label": "≤ 5.7%",
+      "patients": 386
+    },
+    {
+      "label": ">5.7–6.5%",
+      "patients": 1316
+    },
+    {
+      "label": ">6.5–8%",
+      "patients": 81
+    }
+  ],
+  "research_result": {
+    "status": "ok",
+    "count": 66,
+    "minimum_cohort": 10
+  },
+  "cohort_stages": [
+    {
+      "label": "Metformin users",
+      "status": "ok",
+      "count": 215,
+      "minimum_cohort": 10
+    },
+    {
+      "label": "Adults at first metformin",
+      "status": "ok",
+      "count": 215,
+      "minimum_cohort": 10
+    },
+    {
+      "label": "Adults with diabetes",
+      "status": "ok",
+      "count": 215,
+      "minimum_cohort": 10
+    },
+    {
+      "label": "Research cohort",
+      "status": "ok",
+      "count": 66,
+      "minimum_cohort": 10
+    }
+  ],
+  "raw_profile": {
+    "patients": {
+      "rows": 3539,
+      "exact_duplicates": 0,
+      "blank_fields": {
+        "DEATHDATE": 2000,
+        "SUFFIX": 3477,
+        "MAIDEN": 2424,
+        "ZIP": 1660,
+        "DRIVERS": 55,
+        "PASSPORT": 104,
+        "PREFIX": 60,
+        "MARITAL": 292
+      },
+      "distinct_codes": 0,
+      "observation_types": {},
+      "nonblank_date_formats": {
+        "date_only": 5078
+      }
+    },
+    "conditions": {
+      "rows": 35874,
+      "exact_duplicates": 0,
+      "blank_fields": {
+        "STOP": 22007
+      },
+      "distinct_codes": 152,
+      "observation_types": {},
+      "nonblank_date_formats": {
+        "date_only": 49741
+      }
+    },
+    "medications": {
+      "rows": 371210,
+      "exact_duplicates": 0,
+      "blank_fields": {
+        "STOP": 11819,
+        "REASONCODE": 83270,
+        "REASONDESCRIPTION": 83270
+      },
+      "distinct_codes": 161,
+      "observation_types": {},
+      "nonblank_date_formats": {
+        "timestamp_or_other": 730601
+      }
+    },
+    "observations": {
+      "rows": 1480409,
+      "exact_duplicates": 1249,
+      "blank_fields": {
+        "UNITS": 51831,
+        "ENCOUNTER": 69531
+      },
+      "distinct_codes": 155,
+      "observation_types": {
+        "numeric": 1372101,
+        "text": 108308
+      },
+      "nonblank_date_formats": {
+        "timestamp_or_other": 1480409
+      }
+    }
+  }
+}

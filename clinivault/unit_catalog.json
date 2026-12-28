@@ -1,0 +1,622 @@
+{
+  "10230-1": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "10480-2": {
+    "type": "text",
+    "unit": ""
+  },
+  "10834-0": {
+    "type": "numeric",
+    "unit": "g/L"
+  },
+  "14959-1": {
+    "type": "numeric",
+    "unit": "mg/g"
+  },
+  "1742-6": {
+    "type": "numeric",
+    "unit": "U/L"
+  },
+  "1751-7": {
+    "type": "numeric",
+    "unit": "g/dL"
+  },
+  "17861-6": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "18262-6": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "19123-9": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "1920-8": {
+    "type": "numeric",
+    "unit": "U/L"
+  },
+  "1975-2": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "19926-5": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "2028-9": {
+    "type": "numeric",
+    "unit": "mmol/L"
+  },
+  "20454-5": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "20505-4": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "20565-8": {
+    "type": "numeric",
+    "unit": "mmol/L"
+  },
+  "20570-8": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "2069-3": {
+    "type": "numeric",
+    "unit": "mmol/L"
+  },
+  "2075-0": {
+    "type": "numeric",
+    "unit": "mmol/L"
+  },
+  "2085-9": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "2093-3": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "21000-5": {
+    "type": "numeric",
+    "unit": "fL"
+  },
+  "2160-0": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "21905-5": {
+    "type": "text",
+    "unit": ""
+  },
+  "21906-3": {
+    "type": "text",
+    "unit": ""
+  },
+  "21907-1": {
+    "type": "text",
+    "unit": ""
+  },
+  "21908-9": {
+    "type": "text",
+    "unit": ""
+  },
+  "21924-6": {
+    "type": "text",
+    "unit": ""
+  },
+  "2276-4": {
+    "type": "numeric",
+    "unit": "ug/L"
+  },
+  "2339-0": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "2345-7": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "2498-4": {
+    "type": "numeric",
+    "unit": "ug/dL"
+  },
+  "2500-7": {
+    "type": "numeric",
+    "unit": "ug/dL"
+  },
+  "2502-3": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "2514-8": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "25428-4": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "2571-8": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "26453-1": {
+    "type": "numeric",
+    "unit": "10*6/uL"
+  },
+  "26464-8": {
+    "type": "numeric",
+    "unit": "K/uL"
+  },
+  "26515-7": {
+    "type": "numeric",
+    "unit": "K/uL"
+  },
+  "2708-6": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "2823-3": {
+    "type": "numeric",
+    "unit": "mmol/L"
+  },
+  "28245-9": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "2857-1": {
+    "type": "numeric",
+    "unit": "ng/mL"
+  },
+  "2885-2": {
+    "type": "numeric",
+    "unit": "g/dL"
+  },
+  "29303009": {
+    "type": "text",
+    "unit": ""
+  },
+  "29463-7": {
+    "type": "numeric",
+    "unit": "kg"
+  },
+  "2947-0": {
+    "type": "numeric",
+    "unit": "mmol/L"
+  },
+  "2951-2": {
+    "type": "numeric",
+    "unit": "mmol/L"
+  },
+  "3016-3": {
+    "type": "numeric",
+    "unit": "m[IU]/L"
+  },
+  "3024-7": {
+    "type": "numeric",
+    "unit": "ng/dl"
+  },
+  "30385-9": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "30428-7": {
+    "type": "numeric",
+    "unit": "fL"
+  },
+  "3094-0": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "32167-9": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "32207-3": {
+    "type": "numeric",
+    "unit": "fL"
+  },
+  "32465-7": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "32623-1": {
+    "type": "numeric",
+    "unit": "fL"
+  },
+  "33037-3": {
+    "type": "numeric",
+    "unit": "mmol/L"
+  },
+  "33728-7": {
+    "type": "numeric",
+    "unit": "cm"
+  },
+  "33756-8": {
+    "type": "numeric",
+    "unit": "mm"
+  },
+  "33762-6": {
+    "type": "numeric",
+    "unit": "pg/mL"
+  },
+  "33914-3": {
+    "type": "numeric",
+    "unit": "mL/min/{1.73_m2}"
+  },
+  "38265-5": {
+    "type": "numeric",
+    "unit": "{T-score}"
+  },
+  "38483-4": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "39156-5": {
+    "type": "numeric",
+    "unit": "kg/m2"
+  },
+  "417181009": {
+    "type": "text",
+    "unit": ""
+  },
+  "42719-5": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "44667-4": {
+    "type": "text",
+    "unit": ""
+  },
+  "4544-3": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "4548-4": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "46240-8": {
+    "type": "numeric",
+    "unit": "{count}"
+  },
+  "46288-7": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "49765-1": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "55277-8": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "5767-9": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "5770-3": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "5778-6": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "57905-2": {
+    "type": "numeric",
+    "unit": "ng/mL"
+  },
+  "5792-7": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "5794-3": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "5797-6": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "5799-2": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "5802-4": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "5803-2": {
+    "type": "numeric",
+    "unit": "pH"
+  },
+  "5804-0": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "5811-5": {
+    "type": "numeric",
+    "unit": "{nominal}"
+  },
+  "59557-9": {
+    "type": "text",
+    "unit": ""
+  },
+  "59576-9": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "6075-6": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6082-2": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6085-5": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6095-4": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6106-9": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6158-0": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6189-5": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6206-7": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6246-3": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6248-9": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6273-7": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6276-0": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6298-4": {
+    "type": "numeric",
+    "unit": "mmol/L"
+  },
+  "6299-2": {
+    "type": "numeric",
+    "unit": "mg/dL"
+  },
+  "63513-6": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "66519-0": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "66524-0": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "66529-9": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "66534-9": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "6690-2": {
+    "type": "numeric",
+    "unit": "10*3/uL"
+  },
+  "6768-6": {
+    "type": "numeric",
+    "unit": "U/L"
+  },
+  "6833-8": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "6844-5": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "69453-9": {
+    "type": "text",
+    "unit": "null"
+  },
+  "718-7": {
+    "type": "numeric",
+    "unit": "g/dL"
+  },
+  "71802-3": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "71970-8": {
+    "type": "numeric",
+    "unit": "units"
+  },
+  "71972-4": {
+    "type": "numeric",
+    "unit": "units"
+  },
+  "72106-8": {
+    "type": "numeric",
+    "unit": "{score}"
+  },
+  "72166-2": {
+    "type": "text",
+    "unit": ""
+  },
+  "72514-3": {
+    "type": "numeric",
+    "unit": "{score}"
+  },
+  "7258-7": {
+    "type": "numeric",
+    "unit": "kU/L"
+  },
+  "74006-8": {
+    "type": "numeric",
+    "unit": "kg"
+  },
+  "75325-1": {
+    "type": "text",
+    "unit": ""
+  },
+  "75443-2": {
+    "type": "numeric",
+    "unit": "{nominal}"
+  },
+  "76690-7": {
+    "type": "text",
+    "unit": "{nominal}"
+  },
+  "77606-2": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "777-3": {
+    "type": "numeric",
+    "unit": "10*3/uL"
+  },
+  "785-6": {
+    "type": "numeric",
+    "unit": "pg"
+  },
+  "786-4": {
+    "type": "numeric",
+    "unit": "g/dL"
+  },
+  "787-2": {
+    "type": "numeric",
+    "unit": "fL"
+  },
+  "788-0": {
+    "type": "numeric",
+    "unit": "%"
+  },
+  "789-8": {
+    "type": "numeric",
+    "unit": "10*6/uL"
+  },
+  "80271-0": {
+    "type": "text",
+    "unit": ""
+  },
+  "8302-2": {
+    "type": "numeric",
+    "unit": "cm"
+  },
+  "8310-5": {
+    "type": "numeric",
+    "unit": "Cel"
+  },
+  "84215-3": {
+    "type": "numeric",
+    "unit": "{nominal}"
+  },
+  "8462-4": {
+    "type": "numeric",
+    "unit": "mm[Hg]"
+  },
+  "8480-6": {
+    "type": "numeric",
+    "unit": "mm[Hg]"
+  },
+  "85318-4": {
+    "type": "text",
+    "unit": "ratio"
+  },
+  "85319-2": {
+    "type": "text",
+    "unit": ""
+  },
+  "85337-4": {
+    "type": "text",
+    "unit": ""
+  },
+  "85339-0": {
+    "type": "text",
+    "unit": ""
+  },
+  "85343-2": {
+    "type": "numeric",
+    "unit": "{#}"
+  },
+  "85344-0": {
+    "type": "numeric",
+    "unit": "{#}"
+  },
+  "85352-3": {
+    "type": "numeric",
+    "unit": "{#}"
+  },
+  "88020-3": {
+    "type": "text",
+    "unit": ""
+  },
+  "88021-1": {
+    "type": "text",
+    "unit": ""
+  },
+  "88040-1": {
+    "type": "text",
+    "unit": ""
+  },
+  "8867-4": {
+    "type": "numeric",
+    "unit": "/min"
+  },
+  "89579-7": {
+    "type": "numeric",
+    "unit": "pg/mL"
+  },
+  "9279-1": {
+    "type": "numeric",
+    "unit": "/min"
+  },
+  "9843-4": {
+    "type": "numeric",
+    "unit": "cm"
+  },
+  "DALY": {
+    "type": "numeric",
+    "unit": "a"
+  },
+  "QALY": {
+    "type": "numeric",
+    "unit": "a"
+  },
+  "QOLS": {
+    "type": "numeric",
+    "unit": "{score}"
+  }
+}

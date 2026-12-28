@@ -1,0 +1,2 @@
+# Python 3.10+; the pipeline, API, tests and browser dashboard use only the standard library.
+# No network installation or third-party service is required.
