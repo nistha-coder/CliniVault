@@ -67,4 +67,4 @@ GET / dashboard HTML: 200 contains CliniVault True
 GET /api/quality: 200 {'status': 'ok', 'count': 66, 'minimum_cohort': 10}
 ```
 
-The dashboard HTML and API endpoints were verified by HTTP. Rendering/interaction in Chromium could not be checked because the installed browser launcher pointed to a missing browser executable. The provided silent demo summarizes actual CLI and HTTP results; it is not a browser screen recording.
+The dashboard HTML and API endpoints were verified by HTTP. Rendering/interaction in Chromium could not be checked because the installed browser launcher pointed to a missing browser executable.

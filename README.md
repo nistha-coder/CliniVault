@@ -1,12 +1,8 @@
 # CliniVault — Mini Clinical Data Platform
 
-A reproducible, privacy-conscious clinical research platform for **Dumroo Hackathon 2026, Problem 3**. The source dataset is MITRE Coherent Data Set (CC BY 4.0); the supplied records are synthetic. No source CSVs, patient records, generated database, or secrets are included.
+[**Open the live dashboard**](https://clinivault.onrender.com/) ? [Exploratory analysis](docs/EDA.md) ? [Design and AI log (PDF)](docs/CliniVault-Design-and-AI-Log.pdf)
 
-## Judge walkthrough
-
-Download the repository and open [docs/index.html](docs/index.html) in a browser for a standalone snapshot of the benchmark, five bad-input cases and quality statistics. For live queries, build locally and start the server below. The public repository contains no patient database.
-
-See the [requirement checklist](docs/CHECKLIST.md) and [one-page design and AI log](docs/CliniVault-Design-and-AI-Log.pdf).
+CliniVault turns four synthetic clinical CSVs into a local SQLite database for count-only research queries. The hosted dashboard shows verified aggregate results and examples of how invalid inputs are handled. Run the API locally to explore new cohorts.
 
 ## 1. Run it in VS Code (Windows / macOS / Linux)
 
@@ -70,7 +66,7 @@ Open **http://127.0.0.1:8000** in your browser. The dashboard shows the benchmar
 python -m clinivault demo
 ```
 
-This runs the real benchmark (if the local DB exists) and all automated tests on independently created synthetic boundary and bad-input fixtures. It does not mutate the real database. See [DEMO.md](docs/DEMO.md) for a suggested recording/walkthrough and [CODE_WALKTHROUGH.md](docs/CODE_WALKTHROUGH.md) for interview preparation. The one-page design submission is [CliniVault-Design-and-AI-Log.pdf](docs/CliniVault-Design-and-AI-Log.pdf).
+This runs the real benchmark (if the local DB exists) and all automated tests on independently created synthetic boundary and bad-input fixtures. It does not mutate the real database.
 
 ## 2. Why this design?
 
@@ -113,12 +109,12 @@ Local read-only JSON endpoints:
 | Method | Path | Purpose |
 |---|---|---|
 | GET | / | Research workspace |
-| GET | /api/research | Assignment benchmark |
+| GET | /api/research | Research benchmark |
 | POST | /api/cohort | Typed count by diagnosis, drug, lab or combinations |
 | GET | /api/quality | Aggregate EDA and rule counts (local synthetic operator diagnostics) |
 | GET | /api/health | Service readiness |
 
-Example for the assignment:
+Research query example:
 ```json
 {
   "diagnosis": "44054006",
@@ -163,26 +159,12 @@ You can use the dashboard to run custom queries, or use an HTTP client with POST
 | `clinivault/server.py` | Local HTTP API and safety constraints |
 | `clinivault/dashboard.html` | Responsive, aggregate-only dashboard |
 | `tests/test_pipeline.py` | End-to-end artificial fixtures and abuse/boundary tests |
-| `docs/` | Design, EDA findings, demo plan and code explanation |
+| `docs/` | Dashboard, EDA findings, test results and design PDF |
 
 ## 6. Privacy limitations / deployment
 
-Minimum count is necessary but **not sufficient**: someone can query two large overlapping cohorts and subtract results to learn a single person's membership. See the design note for proposed defenses. This prototype deliberately binds to localhost, enforces request schema and read-only queries, restricts request size, and rejects non-local browser origins. It is not HIPAA/GDPR compliant or production-ready. Do not expose its database, audit trail or secret key, even though the training data is synthetic.
+Minimum count is necessary but **not sufficient**: someone can query two large overlapping cohorts and subtract results to learn a single person's membership. See the design PDF for proposed defenses. This prototype deliberately binds to localhost, enforces request schema and read-only queries, restricts request size, and rejects non-local browser origins. It is not HIPAA/GDPR compliant or production-ready. Do not expose its database, audit trail or secret key, even though the training data is synthetic.
 
 For new data layout vocabulary, pass optional reviewed `--unit-catalog` / `--drug-catalog` JSON files using the same structure as the included catalogs. No guessing of incompatible units or unknown ingredient mappings is allowed. Do not use real patient data.
-
-## 7. GitHub submission
-
-Name: `clinivault-clinical-data-platform` or `clinical-data-platform`.
-Only commit source and documentation (the `.gitignore` blocks data, ZIPs, private outputs, secrets, DBs and caches).
-
-```bash
-git init
-git add .
-git status
-git commit -m "Build privacy-first clinical data pipeline"
-```
-
-**Check git status** before pushing: it must contain no raw or derived patient-level data, SQLite files, private audit ledger or secret. The aggregate results in the docs are computed from the provided synthetic dataset; no individual records are included.
 
 Data source: MITRE, Coherent Data Set (CC BY 4.0), supplied with Dumroo Hackathon 2026. This project is designed and tested only for synthetic source data.
