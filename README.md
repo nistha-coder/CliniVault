@@ -2,6 +2,12 @@
 
 A reproducible, privacy-conscious clinical research platform for **Dumroo Hackathon 2026, Problem 3**. The source dataset is MITRE Coherent Data Set (CC BY 4.0); the supplied records are synthetic. No source CSVs, patient records, generated database, or secrets are included.
 
+## Judge walkthrough
+
+Download the repository and open [docs/index.html](docs/index.html) in a browser for a standalone snapshot of the benchmark, five bad-input cases and quality statistics. For live queries, build locally and start the server below. The public repository contains no patient database.
+
+See the [requirement checklist](docs/CHECKLIST.md) and [one-page design and AI log](docs/CliniVault-Design-and-AI-Log.pdf).
+
 ## 1. Run it in VS Code (Windows / macOS / Linux)
 
 Install Python 3.10 or newer. Open the extracted project folder in VS Code, then open **Terminal → New Terminal**. No paid services or API keys are needed. All modules use Python's standard library.
