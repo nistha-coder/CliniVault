@@ -1,96 +1,76 @@
 # 🩺 CliniVault
 
-**Four clinical CSVs. One research question. 66 matching patients.**
+**1.89 million records. Four CSVs. One question about diabetes care.**
 
-[Live dashboard](https://clinivault-live.onrender.com/) · [Quick start](#quick-start) · [API](#api) · [Data analysis](docs/EDA.md) · [Design & AI log](docs/CliniVault-Design-and-AI-Log.pdf)
+[**Open the live dashboard**](https://clinivault-live.onrender.com/) · [Try the filters](https://clinivault-live.onrender.com/#cohort) · [Quick start](#quick-start) · [API](#api) · [Deploy on Render](#deploy-on-render)
 
-CliniVault turns synthetic clinical records into a searchable SQLite database. Combine diagnoses, medications and lab results to count patients without displaying individual records.
+CliniVault turns four synthetic healthcare CSVs into a searchable SQLite database. Researchers combine diagnoses, prescriptions and lab results to count matching patients without seeing individual records.
 
-## 🔍 Where did 66 come from?
-
-The benchmark counts each patient once if they meet all three conditions.
-
-- **Diagnosis** — Type 2 diabetes recorded at any time (SNOMED CT `44054006`).
-- **Medication** — At least 18 years old on the date of their first metformin prescription.
-- **Lab result** — HbA1c above 5.7% (LOINC `4548-4`) on a later day. Same-day tests don’t count.
-
-An independent Python scan of the source files and both SQLite builds returned **66 patients**. [See verification results](docs/TEST_RESULTS.md)
-
-| Source rows | Retained | Duplicates | Rejected |
+| Synthetic patients | Source records | Duplicates removed | Rows rejected |
 | ---: | ---: | ---: | ---: |
-| 1,891,032 | 1,874,967 | 1,355 | 14,710 |
+| 3,539 | 1,891,032 | 1,355 | 14,710 |
 
-## Dashboard
+## 🔎 From 382 patients to 66
 
-| View | What you can explore |
+1. Open the [cohort builder](https://clinivault-live.onrender.com/#cohort) and select **Clear filters**.
+2. Enter `44054006` in **Diagnosis** and click **Run count**. **382 patients** have a recorded diagnosis of type 2 diabetes.
+3. Select **Reset benchmark**, then **Run count** again. **66 patients** meet all three criteria below.
+
+| Filter | What qualifies |
 | --- | --- |
-| [Hosted dashboard](https://clinivault-live.onrender.com/) | See the 66-patient benchmark and dataset totals |
-| [Cohort builder](https://clinivault-live.onrender.com/#cohort) | Combine age, diagnosis, medication and lab filters |
-| [Exploration](https://clinivault-live.onrender.com/#eda) | Compare patient coverage across the four tables |
-| [Data quality](https://clinivault-live.onrender.com/#quality) | Review normalization rules, rejected rows and duplicates |
+| Diagnosis | Type 2 diabetes recorded at any time |
+| Medication and age | Age 18 or older at the first metformin prescription |
+| Lab result | HbA1c above 5.7% on a later calendar day |
 
-**Try it live.** Open the cohort builder and select **Run count** for the default result of **66**. Select **Clear filters**, enter `44054006` in **Diagnosis**, then run again to see **382** patients with type 2 diabetes. Select **Reset benchmark** to restore the original filters.
+Each patient counts once, even with repeated tests. An independent scan of the source CSVs also returned **66**. [See verification results](docs/TEST_RESULTS.md)
 
-## Deploy the interactive dashboard on Render
+## Explore the dashboard
 
-In the [Render dashboard](https://dashboard.render.com/), create a **Web Service** from this repository or update an existing Python Web Service. A Static Site can only serve the snapshot.
+- [**Cohort builder**](https://clinivault-live.onrender.com/#cohort) — Change the drug, minimum age, lab code, comparison or threshold.
+- [**Exploration**](https://clinivault-live.onrender.com/#eda) — Compare patient coverage, common diagnoses, medications and HbA1c distributions.
+- [**Data quality**](https://clinivault-live.onrender.com/#quality) — Inspect missing values, normalization rules, duplicates and rejection reasons.
 
-| Setting | Value |
-| --- | --- |
-| Branch | `main` |
-| Runtime | Python 3 |
-| Root directory | Leave blank |
-| Build command | `pip install -r requirements-render.txt && python -m clinivault.render_build` |
-| Start command | `python -m clinivault.hosted` |
-| Health check | `/api/health` |
-
-Render supplies the port and hostname automatically. Each build downloads four public synthetic CSVs, verifies their SHA-256 hashes and builds a read-only query database. Allow several minutes. No private uploads, API keys or persistent disk are required.
-
-1. Open the Web Service URL and select **Cohort builder → Run count**. Expect **66**.
-2. Select **Clear filters**, enter `44054006` in **Diagnosis** and select **Run count**. Expect **382**.
-3. Use **Reset benchmark** to restore the original criteria.
-
-The public service is for synthetic data only. It exposes the same API paths listed below. Use the Web Service URL in place of `http://127.0.0.1:8000`.
-
-Data adapted from [Synthea Coherent](https://registry.opendata.aws/synthea-coherent-data/), © 2021 The MITRE Corporation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The hosted build normalizes, pseudonymizes and shifts dates.
+**Privacy limits** — The cohort API withholds counts below 10, including zero. Overlapping queries can still reveal information. Use synthetic data only.
 
 ## Quick start
 
-**Requirements** — Git, Python 3.10+ and the separately supplied `coherent-clinical-data-csv.zip`. The project uses only the Python standard library.
-
-**1. Clone the repository**
+Local setup requires **Git and Python 3.10+**. No API keys or third-party Python packages are required.
 
 ```sh
 git clone https://github.com/nistha-coder/CliniVault.git
 cd CliniVault
 ```
 
-**2. Extract the dataset** into `data/coherent-clinical-data-csv/`. The folder you pass to `--data` must directly contain these files.
+Download the four public CSVs from [Synthea Coherent on AWS](https://registry.opendata.aws/synthea-coherent-data/) or extract the supplied archive. Place these files directly in `data/coherent-clinical-data-csv/`.
 
-- `patients.csv` — demographics and birth dates
-- `conditions.csv` — diagnosis codes
-- `medications.csv` — prescriptions and start dates
-- `observations.csv` — lab values, units and test dates
-
-**3. Build the database and start the server**
+[`patients.csv`](https://synthea-open-data.s3.amazonaws.com/coherent/unzipped/csv/patients.csv) · [`conditions.csv`](https://synthea-open-data.s3.amazonaws.com/coherent/unzipped/csv/conditions.csv) · [`medications.csv`](https://synthea-open-data.s3.amazonaws.com/coherent/unzipped/csv/medications.csv) · [`observations.csv`](https://synthea-open-data.s3.amazonaws.com/coherent/unzipped/csv/observations.csv)
 
 ```sh
 python -m clinivault build --data "data/coherent-clinical-data-csv"
 python -m clinivault serve
 ```
 
-Open [the local workspace](http://127.0.0.1:8000/). On Windows, you can replace `python -m clinivault` with `.\clinivault.cmd`.
+Open [localhost:8000](http://127.0.0.1:8000/). On Windows, you can replace `python -m clinivault` with `.\clinivault.cmd`. Keep CSVs, databases, audit logs and privacy keys out of Git.
 
 ## API
 
-| Method | Endpoint | Purpose |
+| Method | Endpoint | Returns |
 | --- | --- | --- |
-| GET | [`/api/health`](https://clinivault-live.onrender.com/api/health) | Check service readiness |
-| GET | [`/api/research`](https://clinivault-live.onrender.com/api/research) | Run the benchmark query |
-| POST | `/api/cohort` | Count patients matching custom filters |
-| GET | [`/api/quality`](https://clinivault-live.onrender.com/api/quality) | Inspect aggregate data quality and rule counts |
+| GET | [`/api/health`](https://clinivault-live.onrender.com/api/health) | Service readiness |
+| GET | [`/api/research`](https://clinivault-live.onrender.com/api/research) | Benchmark count |
+| POST | `/api/cohort` | Custom count or a suppression message |
+| GET | [`/api/quality`](https://clinivault-live.onrender.com/api/quality) | Aggregate statistics and data quality checks |
 
-**Try the benchmark** by sending this JSON to `POST /api/cohort` with `Content-Type: application/json`.
+Try the diabetes query in Bash with curl.
+
+```bash
+curl 'https://clinivault-live.onrender.com/api/cohort' -H 'Content-Type: application/json' -d '{"diagnosis":"44054006"}'
+```
+
+<details>
+<summary><strong>Full benchmark JSON and verification commands</strong></summary>
+
+Send this JSON to `POST /api/cohort` to reproduce the 66-patient result.
 
 ```json
 {
@@ -104,19 +84,31 @@ Open [the local workspace](http://127.0.0.1:8000/). On Windows, you can replace 
 }
 ```
 
-Change `min_age` to `40` to narrow the cohort. Counts below 10, including zero, are withheld. The API rejects unknown fields and raw SQL.
-
-## Verify the results
-
-Run these commands in a second terminal from the project root.
+Run the fixture tests without downloading the dataset. After a local build, use `verify` to compare SQLite with the source files.
 
 ```sh
-python -m clinivault verify --data "data/coherent-clinical-data-csv"
 python -m unittest discover -s tests
+python -m clinivault verify --data "data/coherent-clinical-data-csv"
 ```
 
-- **Verify** compares the database answer with an independent scan of the CSVs.
-- **Tests** use small fixtures and run without the full dataset.
-- **Privacy** — Keep the CSVs, database, audit logs and `outputs/privacy.key` local. Count suppression alone cannot prevent disclosure through overlapping queries. Use synthetic data only.
+</details>
 
-[Technical guide](GUIDE.md) · [Optional date shifting](GUIDE.md#optional-date-shifting) · [Database schema](clinivault/schema.sql) · [Query logic](clinivault/query.py)
+## Deploy on Render
+
+Create a [Python Web Service](https://dashboard.render.com/) from `main`. Leave the root directory blank. Render supplies the port and hostname.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `pip install -r requirements-render.txt && python -m clinivault.render_build` |
+| Start command | `python -m clinivault.hosted` |
+| Health check | `/api/health` |
+
+The build downloads and verifies the public CSVs, then creates a date-shifted database. Waitress serves the interactive dashboard and API. The `docs/` folder contains a static snapshot.
+
+## Under the hood
+
+**Python · SQLite · HTML · CSS · JavaScript**
+
+[Technical guide](GUIDE.md) · [Database schema](clinivault/schema.sql) · [Query logic](clinivault/query.py) · [Data analysis](docs/EDA.md) · [Design & AI log](docs/CliniVault-Design-and-AI-Log.pdf)
+
+Data adapted from [Synthea Coherent](https://registry.opendata.aws/synthea-coherent-data/), © 2021 The MITRE Corporation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). CliniVault normalizes records, replaces identifiers and shifts dates in the hosted build.
