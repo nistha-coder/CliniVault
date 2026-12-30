@@ -189,6 +189,31 @@ class TestPipeline(unittest.TestCase):
             12
         )
 
+    def test_hosted_filters(self):
+        from io import BytesIO
+        from clinivault.hosted import create_app
+        app = create_app(self.db, "demo.onrender.com")
+
+        def request(path, query=None, origin="https://demo.onrender.com"):
+            body = json.dumps(query).encode()
+            env = {"PATH_INFO": path, "REQUEST_METHOD": "GET" if query is None else "POST",
+                   "HTTP_ORIGIN": origin, "CONTENT_TYPE": "application/json",
+                   "CONTENT_LENGTH": str(len(body)), "wsgi.input": BytesIO(body)}
+            status = []
+            data = b"".join(app(env, lambda code, headers: status.append(code)))
+            return int(status[0][:3]), data
+
+        self.assertIn(b"Clear filters", request("/")[1])
+        self.assertEqual(request("/api/health")[0], 200)
+        self.assertEqual(request("/outputs/render.sqlite")[0], 404)
+        path = "/api/cohort"
+        self.assertEqual(json.loads(request(path, RESEARCH_QUERY)[1])["count"], 12)
+        small = json.loads(request(path, dict(RESEARCH_QUERY, min_age=125))[1])
+        self.assertEqual(small["status"], "suppressed")
+        self.assertNotIn("count", small)
+        self.assertEqual(request(path, {"sql": "invalid"})[0], 400)
+        self.assertEqual(request(path, RESEARCH_QUERY, "https://example.org")[0], 403)
+
     def test_dates_as_written_and_birthday(self):
         """Verify calendar dates, exact age and invalid-date handling."""
 

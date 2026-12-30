@@ -1,8 +1,8 @@
-﻿# 🩺 CliniVault
+# 🩺 CliniVault
 
 **Four clinical CSVs. One research question. 66 matching patients.**
 
-[Live dashboard](https://clinivault.onrender.com/) · [Quick start](#quick-start) · [Local API](#local-api) · [Data analysis](docs/EDA.md) · [Design & AI log](docs/CliniVault-Design-and-AI-Log.pdf)
+[Dashboard](https://clinivault.onrender.com/) · [Quick start](#quick-start) · [Local API](#local-api) · [Data analysis](docs/EDA.md) · [Design & AI log](docs/CliniVault-Design-and-AI-Log.pdf)
 
 CliniVault turns synthetic clinical records into a searchable SQLite database. Combine diagnoses, medications and lab results to count patients without displaying individual records.
 
@@ -29,7 +29,30 @@ An independent Python scan of the source files and both SQLite builds returned *
 | [Local data analysis](http://127.0.0.1:8000/#eda) | Compare patient coverage across the four tables |
 | [Local ingestion report](http://127.0.0.1:8000/#quality) | Review normalization rules, rejected rows and duplicates |
 
-The hosted dashboard uses precomputed results. Start the local server below to run your own queries.
+The static site in `docs/` shows precomputed results. The Python web service and local server both support interactive queries.
+
+## Deploy the interactive dashboard on Render
+
+In the [Render dashboard](https://dashboard.render.com/), create a **Web Service** from this repository or update an existing Python Web Service. A Static Site can only serve the snapshot.
+
+| Setting | Value |
+| --- | --- |
+| Branch | `main` |
+| Runtime | Python 3 |
+| Root directory | Leave blank |
+| Build command | `pip install -r requirements-render.txt && python -m clinivault.render_build` |
+| Start command | `python -m clinivault.hosted` |
+| Health check | `/api/health` |
+
+Render supplies the port and hostname automatically. Each build downloads four public synthetic CSVs, verifies their SHA-256 hashes and builds a read-only query database. Allow several minutes. No private uploads, API keys or persistent disk are required.
+
+1. Open the Web Service URL and select **Cohort builder ? Run count**. Expect **66**.
+2. Select **Clear filters**, enter `44054006` in **Diagnosis** and select **Run count**. Expect **382**.
+3. Use **Reset benchmark** to restore the original criteria.
+
+The public service is for synthetic data only. It exposes the same API paths listed below. Use the Web Service URL in place of `http://127.0.0.1:8000`.
+
+Data adapted from [Synthea Coherent](https://registry.opendata.aws/synthea-coherent-data/), ? 2021 The MITRE Corporation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The hosted build normalizes, pseudonymizes and shifts dates.
 
 ## Quick start
 
