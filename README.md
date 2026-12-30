@@ -2,7 +2,7 @@
 
 **Four clinical CSVs. One research question. 66 matching patients.**
 
-[Dashboard](https://clinivault.onrender.com/) · [Quick start](#quick-start) · [Local API](#local-api) · [Data analysis](docs/EDA.md) · [Design & AI log](docs/CliniVault-Design-and-AI-Log.pdf)
+[Live dashboard](https://clinivault-live.onrender.com/) · [Quick start](#quick-start) · [API](#api) · [Data analysis](docs/EDA.md) · [Design & AI log](docs/CliniVault-Design-and-AI-Log.pdf)
 
 CliniVault turns synthetic clinical records into a searchable SQLite database. Combine diagnoses, medications and lab results to count patients without displaying individual records.
 
@@ -24,12 +24,12 @@ An independent Python scan of the source files and both SQLite builds returned *
 
 | View | What you can explore |
 | --- | --- |
-| [Hosted dashboard](https://clinivault.onrender.com/) | Verified counts, quality checks and examples of invalid requests |
-| [Local cohort builder](http://127.0.0.1:8000/#cohort) | Combine age, diagnosis, medication and lab filters |
-| [Local data analysis](http://127.0.0.1:8000/#eda) | Compare patient coverage across the four tables |
-| [Local ingestion report](http://127.0.0.1:8000/#quality) | Review normalization rules, rejected rows and duplicates |
+| [Hosted dashboard](https://clinivault-live.onrender.com/) | See the 66-patient benchmark and dataset totals |
+| [Cohort builder](https://clinivault-live.onrender.com/#cohort) | Combine age, diagnosis, medication and lab filters |
+| [Exploration](https://clinivault-live.onrender.com/#eda) | Compare patient coverage across the four tables |
+| [Data quality](https://clinivault-live.onrender.com/#quality) | Review normalization rules, rejected rows and duplicates |
 
-The static site in `docs/` shows precomputed results. The Python web service and local server both support interactive queries.
+**Try it live.** Open the cohort builder and select **Run count** for the default result of **66**. Select **Clear filters**, enter `44054006` in **Diagnosis**, then run again to see **382** patients with type 2 diabetes. Select **Reset benchmark** to restore the original filters.
 
 ## Deploy the interactive dashboard on Render
 
@@ -46,13 +46,13 @@ In the [Render dashboard](https://dashboard.render.com/), create a **Web Service
 
 Render supplies the port and hostname automatically. Each build downloads four public synthetic CSVs, verifies their SHA-256 hashes and builds a read-only query database. Allow several minutes. No private uploads, API keys or persistent disk are required.
 
-1. Open the Web Service URL and select **Cohort builder ? Run count**. Expect **66**.
+1. Open the Web Service URL and select **Cohort builder → Run count**. Expect **66**.
 2. Select **Clear filters**, enter `44054006` in **Diagnosis** and select **Run count**. Expect **382**.
 3. Use **Reset benchmark** to restore the original criteria.
 
 The public service is for synthetic data only. It exposes the same API paths listed below. Use the Web Service URL in place of `http://127.0.0.1:8000`.
 
-Data adapted from [Synthea Coherent](https://registry.opendata.aws/synthea-coherent-data/), ? 2021 The MITRE Corporation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The hosted build normalizes, pseudonymizes and shifts dates.
+Data adapted from [Synthea Coherent](https://registry.opendata.aws/synthea-coherent-data/), © 2021 The MITRE Corporation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The hosted build normalizes, pseudonymizes and shifts dates.
 
 ## Quick start
 
@@ -81,14 +81,14 @@ python -m clinivault serve
 
 Open [the local workspace](http://127.0.0.1:8000/). On Windows, you can replace `python -m clinivault` with `.\clinivault.cmd`.
 
-## Local API
+## API
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | [`/api/health`](http://127.0.0.1:8000/api/health) | Check service readiness |
-| GET | [`/api/research`](http://127.0.0.1:8000/api/research) | Run the benchmark query |
+| GET | [`/api/health`](https://clinivault-live.onrender.com/api/health) | Check service readiness |
+| GET | [`/api/research`](https://clinivault-live.onrender.com/api/research) | Run the benchmark query |
 | POST | `/api/cohort` | Count patients matching custom filters |
-| GET | [`/api/quality`](http://127.0.0.1:8000/api/quality) | Inspect aggregate data quality and rule counts |
+| GET | [`/api/quality`](https://clinivault-live.onrender.com/api/quality) | Inspect aggregate data quality and rule counts |
 
 **Try the benchmark** by sending this JSON to `POST /api/cohort` with `Content-Type: application/json`.
 

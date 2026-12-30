@@ -1,8 +1,8 @@
 # CliniVault — Mini Clinical Data Platform
 
-[**Open the live dashboard**](https://clinivault.onrender.com/) ? [Exploratory analysis](docs/EDA.md) ? [Design and AI log (PDF)](docs/CliniVault-Design-and-AI-Log.pdf)
+[**Open the live dashboard**](https://clinivault-live.onrender.com/) · [Exploratory analysis](docs/EDA.md) · [Design and AI log (PDF)](docs/CliniVault-Design-and-AI-Log.pdf)
 
-CliniVault turns four synthetic clinical CSVs into a local SQLite database for count-only research queries. The hosted dashboard shows verified aggregate results and examples of how invalid inputs are handled. Run the API locally to explore new cohorts.
+CliniVault turns four synthetic clinical CSVs into a local SQLite database for count-only research queries. Use the [live cohort builder](https://clinivault-live.onrender.com/#cohort) to run custom queries against the public synthetic dataset. The instructions below cover the local version.
 
 ## 1. Run it in VS Code (Windows / macOS / Linux)
 
